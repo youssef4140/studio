@@ -7,6 +7,7 @@ import { folderPathsFor } from '@/tenants'
 import { getServerSideURL } from '@/utilities/getURL'
 
 import { dataFields, importableBlocksFor, type ImportContent } from './importableBlocks'
+import { lexicalToString, stringToLexical } from './richText'
 
 /**
  * Everything that creates, reads, edits, unpublishes or deletes a Page from
@@ -202,111 +203,8 @@ export async function resolveImageToMediaId(
 
 // -------------------------------------------------------------- rich text
 
-const textNode = (text: string) => ({
-  type: 'text',
-  text,
-  detail: 0,
-  format: 0,
-  mode: 'normal',
-  style: '',
-  version: 1,
-})
-
-const elementBase = { direction: 'ltr', format: '', indent: 0, version: 1 }
-
-/**
- * A plain string as Lexical rich text: blank-line-separated paragraphs,
- * `## `/`### `/`#### ` headings and `- ` bullet lists (the rules the AI prompt
- * gives).
- */
-export function stringToLexical(value: string) {
-  const children: unknown[] = []
-  for (const chunk of value.replace(/\r\n/g, '\n').split(/\n\s*\n/)) {
-    const lines = chunk
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean)
-    if (lines.length === 0) continue
-
-    const heading = lines.length === 1 && /^(#{2,4})\s+(.*)$/.exec(lines[0])
-    if (heading) {
-      children.push({
-        ...elementBase,
-        type: 'heading',
-        tag: `h${heading[1].length}`,
-        children: [textNode(heading[2])],
-      })
-    } else if (lines.every((line) => /^[-*]\s+/.test(line))) {
-      children.push({
-        ...elementBase,
-        type: 'list',
-        listType: 'bullet',
-        tag: 'ul',
-        start: 1,
-        children: lines.map((line, index) => ({
-          ...elementBase,
-          type: 'listitem',
-          value: index + 1,
-          children: [textNode(line.replace(/^[-*]\s+/, ''))],
-        })),
-      })
-    } else {
-      children.push({
-        ...elementBase,
-        type: 'paragraph',
-        textFormat: 0,
-        children: [textNode(lines.join(' '))],
-      })
-    }
-  }
-  return { root: { ...elementBase, type: 'root', children } }
-}
-
-type LexicalNode = { type?: string; tag?: string; text?: string; format?: number; children?: LexicalNode[] }
-
-const plainText = (nodes: LexicalNode[] | undefined): string | null => {
-  let out = ''
-  for (const node of nodes ?? []) {
-    if (node.type !== 'text' || node.format) return null
-    out += node.text ?? ''
-  }
-  return out
-}
-
-/**
- * Rich text as the plain string `stringToLexical` reads, when it is only
- * paragraphs, headings and bullets of unformatted text. Anything richer
- * (bold, links, images, numbered lists) returns null: the caller keeps the raw
- * Lexical object, which an import passes through untouched, so an edit never
- * flattens formatting.
- */
-export function lexicalToString(value: unknown): string | null {
-  const root = (value as { root?: LexicalNode } | null)?.root
-  if (!root?.children) return null
-  const parts: string[] = []
-  for (const node of root.children) {
-    if (node.type === 'paragraph') {
-      const text = plainText(node.children)
-      if (text === null) return null
-      if (text.trim()) parts.push(text)
-    } else if (node.type === 'heading' && /^h[2-4]$/.test(node.tag ?? '')) {
-      const text = plainText(node.children)
-      if (text === null) return null
-      parts.push(`${'#'.repeat(Number(node.tag?.[1]))} ${text}`)
-    } else if (node.type === 'list' && (node as { listType?: string }).listType === 'bullet') {
-      const items: string[] = []
-      for (const item of node.children ?? []) {
-        const text = plainText(item.children)
-        if (text === null) return null
-        items.push(`- ${text}`)
-      }
-      parts.push(items.join('\n'))
-    } else {
-      return null
-    }
-  }
-  return parts.join('\n\n')
-}
+// Rich text strings are a small markdown dialect: src/import/richText.ts.
+export { lexicalToString, stringToLexical } from './richText'
 
 // ------------------------------------------------------------- normalizing
 
