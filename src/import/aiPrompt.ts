@@ -86,27 +86,39 @@ Do not build a clinic finder or locations list, an "Other services" list, or any
 }
 
 /**
- * The guide for a tenant's Articles folder. Both tenants' article sets have the
- * same components under a different slug prefix (`ptoc`, `tny`), so one text
- * serves both. Articles are long-form prose that already exists, so unlike a
- * service page the job is to structure the author's text, not to write it.
+ * The guide for a tenant's Articles folder. The tenants' article sets share
+ * most components under a different slug prefix (`ptoc`, `tny`, `cob`), so one
+ * text serves all three; COB's set has no image-left split hero and three
+ * extra Text Editor layouts, named where they differ. Articles are long-form
+ * prose that already exists, so unlike a service page the job is to structure
+ * the author's text, not to write it.
  */
-const articleGuide = (prefix: string) => `## What this document is: an ARTICLE
+const articleGuide = (prefix: string) => {
+  const cob = prefix === 'cob'
+  const heroes = cob
+    ? '`cobHeroText` (no image), `cobHeroSplit` (with an image) or `cobHeroImage` (image behind the text)'
+    : `\`${prefix}HeroText\` (no image), \`${prefix}HeroSplit\` or \`${prefix}HeroSplitLeft\` (with an image) or \`${prefix}HeroImage\` (image behind the text)`
+  const extraBodies = cob
+    ? '; `cobBodyHeading` for a section that opens with its own heading (the heading goes in its `heading` field, not in the rich text); `cobBodyImage` when a real image sits within the text, with the words that belong beside it; `cobBodyThreeCol` only when the text is genuinely set in three columns'
+    : ''
+  return `## What this document is: an ARTICLE
 
 An article is long-form writing (a blog or news-style piece) that someone chose to read from top to bottom. The text already exists: **keep the author's own words**. Do not summarise, shorten, reword, translate or add to it. Your job is to split it into components and put each part in the right field.
 
 How it is built, in this order (drop a part only when the content has nothing for it):
-1. Opening: exactly one hero, first. \`${prefix}HeroText\` (no image), \`${prefix}HeroSplit\` or \`${prefix}HeroSplitLeft\` (with an image) or \`${prefix}HeroImage\` (image behind the text). The title is the article's title and the subtitle is its standfirst or summary line if it has one. Fill the author, date and read time fields only with what the content states.
-2. Body: the "Text Editor" components carry the prose, as rich text. \`${prefix}BodySingle\` is the default for a run of text; \`${prefix}BodyLead\` when the opening paragraph is an intro that should read larger; \`${prefix}BodyCallout\` when the article states a key takeaway to set apart; \`${prefix}BodySidebar\` for a side note or editor's note; \`${prefix}BodyTwoCol\` only when the text is genuinely set in two columns; \`${prefix}BodyDropCap\` only when the content asks for a drop cap. Put each section's heading inside the rich text (\`## Heading\`) and keep a section's paragraphs together, rather than making one component per paragraph. Split into a new component where the article changes pace: an image, a quote, a list, or a new major part.
+1. Opening: exactly one hero, first. ${heroes}. The title is the article's title and the subtitle is its standfirst or summary line if it has one. Fill the author, date and read time fields only with what the content states.
+2. Body: the "Text Editor" components carry the prose, as rich text. \`${prefix}BodySingle\` is the default for a run of text; \`${prefix}BodyLead\` when the opening paragraph is an intro that should read larger; \`${prefix}BodyCallout\` when the article states a key takeaway to set apart; \`${prefix}BodySidebar\` for a side note or editor's note; \`${prefix}BodyTwoCol\` only when the text is genuinely set in two columns; \`${prefix}BodyDropCap\` only when the content asks for a drop cap${extraBodies}. Put each section's heading inside the rich text (\`## Heading\`) and keep a section's paragraphs together, rather than making one component per paragraph. Split into a new component where the article changes pace: an image, a quote, a list, or a new major part.
 3. Headings: the hero's title is the article's main heading, so in rich text use \`## \` for sections and \`### \` for sub-sections, never a single \`#\`. For a long article, a Section Header component (\`${prefix}HeaderMedium\` or \`${prefix}HeaderLabel\`) may open each major part instead.
 4. Breaks in the text, only where the content has them: Blockquote components for a quote with its attribution; Image Block components for a real image with its caption; List components (\`${prefix}ListBullets\`, \`${prefix}ListNumbered\`, \`${prefix}ListChecklist\`) for a list that stands on its own as a section (a short list inside running text stays in the rich text, as "- " or "1. " lines); a Divider only where the content has a clear break.
 5. Ending: an Author Card (\`${prefix}AuthorRow\` or \`${prefix}AuthorCard\`) if the content gives the author's name and bio; a Call to Action if the content ends with one; Related Articles (\`${prefix}RelGrid\` or \`${prefix}RelList\`) only if the content lists related articles with their titles. Never make up an author, a related article or a call to action.
 
 Do not build a header, footer, navigation, share buttons, comments or a newsletter form: the CMS has no components for them, so leave that content out.`
+}
 
 const FOLDER_GUIDES_ARTICLES: Record<string, string> = {
   'ptofthecity/articles': articleGuide('ptoc'),
   'tny/articles': articleGuide('tny'),
+  'cob/articles': articleGuide('cob'),
 }
 
 /**

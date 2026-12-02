@@ -45,6 +45,7 @@ function collectUploadsFromLayout(layout: unknown, acc: Set<number>): void {
       avatar?: unknown
       body?: unknown
       body2?: unknown
+      body3?: unknown
       bodyAfter?: unknown
       lead?: unknown
       callout?: unknown
@@ -66,7 +67,7 @@ function collectUploadsFromLayout(layout: unknown, acc: Set<number>): void {
         }
       }
       // Images placed inside their "Text Editor" blocks' rich text.
-      for (const value of [b.body, b.body2, b.bodyAfter, b.lead, b.callout, b.side]) {
+      for (const value of [b.body, b.body2, b.body3, b.bodyAfter, b.lead, b.callout, b.side]) {
         collectUploadsFromLexical(value, acc)
       }
     }

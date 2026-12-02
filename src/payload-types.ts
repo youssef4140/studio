@@ -2733,6 +2733,736 @@ export interface TextEditor {
             blockName?: string | null;
             blockType: 'tnyRelList';
           }
+        | {
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobBodySingle';
+          }
+        | {
+            lead?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobBodyLead';
+          }
+        | {
+            heading?: string | null;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobBodyHeading';
+          }
+        | {
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            body2?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobBodyTwoCol';
+          }
+        | {
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            body2?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            body3?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobBodyThreeCol';
+          }
+        | {
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            calloutLabel?: string | null;
+            callout?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            bodyAfter?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobBodyCallout';
+          }
+        | {
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            sideLabel?: string | null;
+            side?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobBodySidebar';
+          }
+        | {
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            image?: (number | null) | Media;
+            side?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            caption?: string | null;
+            bodyAfter?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobBodyImage';
+          }
+        | {
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobBodyDropCap';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            subtitle?: string | null;
+            bgImage?: (number | null) | Media;
+            author?: string | null;
+            /**
+             * As it should read, e.g. Sep 29, 2026.
+             */
+            date?: string | null;
+            /**
+             * e.g. 8 min read
+             */
+            readTime?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobHeroImage';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            subtitle?: string | null;
+            image?: (number | null) | Media;
+            author?: string | null;
+            /**
+             * As it should read, e.g. Sep 29, 2026.
+             */
+            date?: string | null;
+            /**
+             * e.g. 8 min read
+             */
+            readTime?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobHeroSplit';
+          }
+        | {
+            eyebrow?: string | null;
+            title: string;
+            subtitle?: string | null;
+            author?: string | null;
+            /**
+             * As it should read, e.g. Sep 29, 2026.
+             */
+            date?: string | null;
+            /**
+             * e.g. 8 min read
+             */
+            readTime?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobHeroText';
+          }
+        | {
+            quote: string;
+            attribution?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobQuoteSimple';
+          }
+        | {
+            quote: string;
+            attribution?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobQuotePull';
+          }
+        | {
+            quote: string;
+            attribution?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobQuoteBox';
+          }
+        | {
+            image?: (number | null) | Media;
+            caption?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobImageFull';
+          }
+        | {
+            image?: (number | null) | Media;
+            image2?: (number | null) | Media;
+            caption?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobImageTwoUp';
+          }
+        | {
+            image?: (number | null) | Media;
+            heading?: string | null;
+            text?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobImageText';
+          }
+        | {
+            image?: (number | null) | Media;
+            heading?: string | null;
+            text?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobTextImage';
+          }
+        | {
+            heading: string;
+            subheading?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobHeaderLarge';
+          }
+        | {
+            heading: string;
+            subheading?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobHeaderMedium';
+          }
+        | {
+            heading: string;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobHeaderSmall';
+          }
+        | {
+            label?: string | null;
+            heading: string;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobHeaderLabel';
+          }
+        | {
+            heading: string;
+            text?: string | null;
+            primaryButton?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondaryButton?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobCtaBanner';
+          }
+        | {
+            heading: string;
+            text?: string | null;
+            button?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobCtaInline';
+          }
+        | {
+            label?: string | null;
+            link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobCtaMinimal';
+          }
+        | {
+            items?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobListBullets';
+          }
+        | {
+            items?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobListNumbered';
+          }
+        | {
+            items?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobListChecklist';
+          }
+        | {
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobDividerDots';
+          }
+        | {
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobDividerLine';
+          }
+        | {
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobDividerAccent';
+          }
+        | {
+            avatar?: (number | null) | Media;
+            label?: string | null;
+            name: string;
+            bio?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobAuthorRow';
+          }
+        | {
+            avatar?: (number | null) | Media;
+            name: string;
+            bio?: string | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobAuthorCard';
+          }
+        | {
+            heading?: string | null;
+            items?:
+              | {
+                  image?: (number | null) | Media;
+                  category?: string | null;
+                  title: string;
+                  excerpt?: string | null;
+                  readTime?: string | null;
+                  href?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobRelGrid';
+          }
+        | {
+            heading?: string | null;
+            items?:
+              | {
+                  image?: (number | null) | Media;
+                  title: string;
+                  description?: string | null;
+                  readTime?: string | null;
+                  href?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cobRelList';
+          }
       )[]
     | null;
   seo?: {
@@ -5102,6 +5832,402 @@ export interface TextEditorSelect<T extends boolean = true> {
               blockName?: T;
             };
         tnyRelList?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    image?: T;
+                    title?: T;
+                    description?: T;
+                    readTime?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobBodySingle?:
+          | T
+          | {
+              body?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobBodyLead?:
+          | T
+          | {
+              lead?: T;
+              body?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobBodyHeading?:
+          | T
+          | {
+              heading?: T;
+              body?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobBodyTwoCol?:
+          | T
+          | {
+              body?: T;
+              body2?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobBodyThreeCol?:
+          | T
+          | {
+              body?: T;
+              body2?: T;
+              body3?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobBodyCallout?:
+          | T
+          | {
+              body?: T;
+              calloutLabel?: T;
+              callout?: T;
+              bodyAfter?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobBodySidebar?:
+          | T
+          | {
+              body?: T;
+              sideLabel?: T;
+              side?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobBodyImage?:
+          | T
+          | {
+              body?: T;
+              image?: T;
+              side?: T;
+              caption?: T;
+              bodyAfter?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobBodyDropCap?:
+          | T
+          | {
+              body?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobHeroImage?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              subtitle?: T;
+              bgImage?: T;
+              author?: T;
+              date?: T;
+              readTime?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobHeroSplit?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              subtitle?: T;
+              image?: T;
+              author?: T;
+              date?: T;
+              readTime?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobHeroText?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              subtitle?: T;
+              author?: T;
+              date?: T;
+              readTime?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobQuoteSimple?:
+          | T
+          | {
+              quote?: T;
+              attribution?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobQuotePull?:
+          | T
+          | {
+              quote?: T;
+              attribution?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobQuoteBox?:
+          | T
+          | {
+              quote?: T;
+              attribution?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobImageFull?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobImageTwoUp?:
+          | T
+          | {
+              image?: T;
+              image2?: T;
+              caption?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobImageText?:
+          | T
+          | {
+              image?: T;
+              heading?: T;
+              text?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobTextImage?:
+          | T
+          | {
+              image?: T;
+              heading?: T;
+              text?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobHeaderLarge?:
+          | T
+          | {
+              heading?: T;
+              subheading?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobHeaderMedium?:
+          | T
+          | {
+              heading?: T;
+              subheading?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobHeaderSmall?:
+          | T
+          | {
+              heading?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobHeaderLabel?:
+          | T
+          | {
+              label?: T;
+              heading?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobCtaBanner?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              primaryButton?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondaryButton?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobCtaInline?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              button?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobCtaMinimal?:
+          | T
+          | {
+              label?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobListBullets?:
+          | T
+          | {
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobListNumbered?:
+          | T
+          | {
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobListChecklist?:
+          | T
+          | {
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobDividerDots?:
+          | T
+          | {
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobDividerLine?:
+          | T
+          | {
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobDividerAccent?:
+          | T
+          | {
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobAuthorRow?:
+          | T
+          | {
+              avatar?: T;
+              label?: T;
+              name?: T;
+              bio?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobAuthorCard?:
+          | T
+          | {
+              avatar?: T;
+              name?: T;
+              bio?: T;
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobRelGrid?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    image?: T;
+                    category?: T;
+                    title?: T;
+                    excerpt?: T;
+                    readTime?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cobRelList?:
           | T
           | {
               heading?: T;

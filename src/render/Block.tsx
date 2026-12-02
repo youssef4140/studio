@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { renderCobArticleBlock } from '@/blocks/components/cob/articles'
 import { renderCobPageBlock } from '@/blocks/components/cob/pages'
 import { Content } from '@/blocks/components/Content'
 import { renderPtocBlock } from '@/blocks/components/ptoc'
@@ -28,7 +29,8 @@ function inner(block: PageBlock): React.ReactNode {
         renderPtocPageBlock(block) ??
         renderCobPageBlock(block) ??
         renderTnyPageBlock(block) ??
-        renderTnyBlock(block)
+        renderTnyBlock(block) ??
+        renderCobArticleBlock(block)
       )
   }
 }

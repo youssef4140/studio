@@ -10,8 +10,8 @@ import { getRenderAssets } from '@/render/assets'
  */
 const PLACEHOLDER_CSS = `
 .studio-hint { opacity: 0.5; }
-:is(.ptoc-media, .tny-media):empty { display: grid; place-items: center; }
-:is(.ptoc-media, .tny-media):empty::after {
+:is(.ptoc-media, .tny-media, .cob-art-media):empty { display: grid; place-items: center; }
+:is(.ptoc-media, .tny-media, .cob-art-media):empty::after {
   content: 'IMAGE HERE';
   color: #fff;
   opacity: 0.7;
@@ -21,11 +21,13 @@ const PLACEHOLDER_CSS = `
   letter-spacing: 0.08em;
   text-align: center;
 }
-:is(.ptoc-author__avatar, .tny-author__avatar):empty::after,
-:is(.ptoc-related__row .ptoc-related__thumb, .tny-related__row .tny-related__thumb):empty::after {
+:is(.ptoc-author__avatar, .tny-author__avatar, .cob-art-author__avatar):empty::after,
+:is(.ptoc-related__row .ptoc-related__thumb, .tny-related__row .tny-related__thumb, .cob-art-related__thumb):empty::after {
   font-size: 10px;
 }
 .ptoc-pg-media:empty::after { color: #03292e; }
+.cob-art-media:empty::after { color: #1f4072; }
+.cob-art-dark .cob-art-media:empty::after { color: #fff; }
 .ptoc-pg-program--dark .ptoc-pg-media:empty::after { color: #fff; }
 :is(.ptoc-pg-icon, .ptoc-pg-avatar):empty::after { content: none; }
 `

@@ -1,3 +1,4 @@
+import { COB_ARTICLE_BLOCKS } from './cob/articles'
 import { COB_PAGE_BLOCKS } from './cob/pages'
 import { Content } from './Content'
 import { PTOC_ARTICLE_BLOCKS, PTOC_TEXT_EDITOR_BLOCKS } from './ptoc'
@@ -14,8 +15,8 @@ import { TNY_PAGE_BLOCKS } from './tny/pages'
  * (src/blocks/ptoc/pages.ts), as well as COB Website's page sections
  * (src/blocks/cob/pages.ts) and TNY's service page sections
  * (src/blocks/tny/pages.ts). Articles get the tenant
- * article sets instead (ptofthecity's and TNY's, from Figma — src/blocks/ptoc,
- * src/blocks/tny), whose "Text Editor" blocks take the plain editor's place.
+ * article sets instead (ptofthecity's, TNY's and COB Website's, from Figma —
+ * src/blocks/ptoc, src/blocks/tny, src/blocks/cob/articles.ts), whose "Text Editor" blocks take the plain editor's place.
  * Which of them an editor actually sees depends on the document's tenant:
  * src/blocks/tenantScope.ts.
  */
@@ -27,7 +28,11 @@ export const LAYOUT_BLOCKS = [
   ...TNY_PAGE_BLOCKS,
 ]
 
-export const ARTICLE_LAYOUT_BLOCKS = [...PTOC_ARTICLE_BLOCKS, ...TNY_ARTICLE_BLOCKS]
+export const ARTICLE_LAYOUT_BLOCKS = [
+  ...PTOC_ARTICLE_BLOCKS,
+  ...TNY_ARTICLE_BLOCKS,
+  ...COB_ARTICLE_BLOCKS,
+]
 
 /** Every block any collection can hold, once each, for lookups by slug. */
 export const ALL_LAYOUT_BLOCKS = [...new Set([...LAYOUT_BLOCKS, ...ARTICLE_LAYOUT_BLOCKS])]

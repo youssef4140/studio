@@ -100,7 +100,11 @@ export const TENANTS = [
     theme: {
       fontFamily: 'system-ui',
       palette: {},
-      fontStylesheets: [],
+      fontStylesheets: [
+        // Poppins (headings, quotes, buttons) and Plus Jakarta Sans (body,
+        // labels, meta) for the article blocks — Google Fonts.
+        'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap',
+      ],
     },
   },
 ] as const satisfies readonly TenantConfig[]

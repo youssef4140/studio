@@ -23,6 +23,7 @@ import * as migration_20261028_183143_add_is_template from './20261028_183143_ad
 import * as migration_20261105_190951_import_keys from './20261105_190951_import_keys';
 import * as migration_20261110_174356_remove_programs_folder from './20261110_174356_remove_programs_folder';
 import * as migration_20261110_190000_move_programs_to_services from './20261110_190000_move_programs_to_services';
+import * as migration_20261202_154732_add_cob_article_blocks from './20261202_154732_add_cob_article_blocks';
 
 export const migrations = [
   {
@@ -149,5 +150,10 @@ export const migrations = [
     up: migration_20261110_190000_move_programs_to_services.up,
     down: migration_20261110_190000_move_programs_to_services.down,
     name: '20261110_190000_move_programs_to_services',
+  },
+  {
+    up: migration_20261202_154732_add_cob_article_blocks.up,
+    down: migration_20261202_154732_add_cob_article_blocks.down,
+    name: '20261202_154732_add_cob_article_blocks'
   },
 ];

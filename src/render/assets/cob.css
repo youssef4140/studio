@@ -1480,10 +1480,984 @@
   text-decoration: underline;
 }
 
+/* ==========================================================================
+   COB Website article blocks (cob-art-*)
+   From the "COB articles" board of the Figma `components` file: navy type,
+   pale-yellow pill buttons, soft #F8FAFC panels and hairline #E0E0E0 rules.
+   Poppins (headings, quotes, buttons) and Plus Jakarta Sans (everything else)
+   are loaded by the tenant's `fontStylesheets` in src/tenants.ts.
+   ========================================================================== */
 
+:root {
+  --cob-art-navy: #1f4072;
+  --cob-art-text: #4a4a4a;
+  --cob-art-muted: #999999;
+  --cob-art-meta: #777777;
+  --cob-art-line: #e0e0e0;
+  --cob-art-panel: #f8fafc;
+  --cob-art-frame: #e3e7ed; /* an image frame with no image yet */
+  --cob-art-yellow: #fff3b4;
+  --cob-art-white: #ffffff;
 
+  --cob-art-font-head: 'Poppins', system-ui, sans-serif;
+  --cob-art-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 
+  /* Fluid sizes: the smaller value at a 390px viewport, the larger at 1440px. */
+  --cob-art-size-44: clamp(30px, calc(30px + 14 * (100vw - 390px) / 1050), 44px);
+  --cob-art-size-36: clamp(26px, calc(26px + 10 * (100vw - 390px) / 1050), 36px);
+  --cob-art-size-30: clamp(24px, calc(24px + 6 * (100vw - 390px) / 1050), 30px);
+  --cob-art-size-24: clamp(20px, calc(20px + 4 * (100vw - 390px) / 1050), 24px);
+  --cob-art-size-22: clamp(19px, calc(19px + 3 * (100vw - 390px) / 1050), 22px);
+  --cob-art-size-20: clamp(18px, calc(18px + 2 * (100vw - 390px) / 1050), 20px);
+  --cob-art-size-18: clamp(16px, calc(16px + 2 * (100vw - 390px) / 1050), 18px);
 
+  --cob-art-space-64: clamp(40px, calc(40px + 24 * (100vw - 390px) / 1050), 64px);
+  --cob-art-space-48: clamp(32px, calc(32px + 16 * (100vw - 390px) / 1050), 48px);
+  --cob-art-space-32: clamp(24px, calc(24px + 8 * (100vw - 390px) / 1050), 32px);
+}
 
+/* ---- shared ---- */
 
+/* These blocks run edge to edge and set their own gutters. */
+.block > .cob-art {
+  max-inline-size: none;
+  padding-inline: 0;
+}
 
+.cob-art {
+  position: relative;
+  background: var(--cob-art-white);
+  color: var(--cob-art-text);
+  font-family: var(--cob-art-font-body);
+  font-weight: 400;
+  padding-block: var(--cob-art-space-32);
+}
+.cob-art :where(h1, h2, h3, h4, p, figure, blockquote, ul, ol) {
+  margin: 0;
+  padding: 0;
+}
+.cob-art :where(ul, ol) {
+  list-style: none;
+}
+
+/* The content column: 800px of text by default, wider where a block sets --cob-art-col. */
+.cob-art-wrap {
+  inline-size: 100%;
+  max-inline-size: calc(var(--cob-art-col, 800px) + 48px);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* A navy panel with an editor-uploaded photo behind it, darkened for legible text. */
+.cob-art-dark {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--cob-art-navy);
+  color: var(--cob-art-white);
+}
+.cob-art-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.cob-art-bg img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.cob-art-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(15 30 55 / 0.45), rgb(15 30 55 / 0.7));
+}
+
+/* An editor-uploaded image in a fixed-shape frame; a soft grey while empty. */
+.cob-art-media {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--cob-art-frame);
+}
+.cob-art-media img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The small uppercase label: callouts, sidebars, section labels, categories, "Written by". */
+.cob-art-label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cob-art-muted);
+}
+
+.cob-art-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cob-art-navy);
+}
+
+.cob-art-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cob-art-muted);
+}
+.cob-art-meta > span[aria-hidden] {
+  color: var(--cob-art-line);
+}
+.cob-art-meta__author {
+  font-weight: 500;
+  color: var(--cob-art-navy);
+}
+.cob-art-dark .cob-art-meta,
+.cob-art-dark .cob-art-meta__author {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.cob-art-button {
+  display: inline-block;
+  padding: 11px 24px;
+  border-radius: 6px;
+  background: var(--cob-art-yellow);
+  color: var(--cob-art-navy);
+  font-family: var(--cob-art-font-head);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.cob-art-button--outline {
+  background: var(--cob-art-white);
+  box-shadow: inset 0 0 0 1.5px var(--cob-art-navy);
+}
+
+/* The short navy accent line under a heading or title. */
+.cob-art-rule {
+  display: block;
+  inline-size: 48px;
+  block-size: 3px;
+  border-radius: 2px;
+  background: var(--cob-art-navy);
+}
+
+.cob-art-caption {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cob-art-muted);
+}
+
+/* ---- Text Editor (rich text) ---- */
+
+/*
+ * Rich text in the tenant's type. Headings, lists, links and quotes typed
+ * into the editor borrow the Section Header, List and Blockquote styles below.
+ */
+.cob-art-prose {
+  font-size: var(--cob-art-size-18);
+  line-height: 1.7;
+  color: var(--cob-art-text);
+}
+.cob-art-prose > * + * {
+  margin-block-start: 20px;
+}
+.cob-art-prose :where(h2, h3, h4) {
+  font-family: var(--cob-art-font-head);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cob-art-navy);
+}
+.cob-art-prose > :where(h2, h3, h4):not(:first-child) {
+  margin-block-start: var(--cob-art-space-32);
+}
+.cob-art-prose h2 {
+  font-size: var(--cob-art-size-30);
+}
+.cob-art-prose h3 {
+  font-size: var(--cob-art-size-24);
+}
+.cob-art-prose h4 {
+  font-size: var(--cob-art-size-20);
+}
+.cob-art-prose a {
+  color: var(--cob-art-navy);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cob-art-prose :where(strong, b) {
+  font-weight: 600;
+  color: var(--cob-art-navy);
+}
+.cob-art-prose :where(ul, ol) {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cob-art-prose li {
+  position: relative;
+  padding-inline-start: 24px;
+}
+.cob-art-prose .list-bullet > li:not(.nestedListItem)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 6px;
+  inset-block-start: 0.75em;
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--cob-art-navy);
+}
+.cob-art-prose .list-number {
+  counter-reset: cob-art-prose-list;
+}
+.cob-art-prose .list-number > li {
+  padding-inline-start: 28px;
+  counter-increment: cob-art-prose-list;
+}
+.cob-art-prose .list-number > li:not(.nestedListItem)::before {
+  content: counter(cob-art-prose-list) '.';
+  position: absolute;
+  inset-inline-start: 0;
+  font-weight: 700;
+  color: var(--cob-art-navy);
+}
+.cob-art-prose .list-check > li {
+  padding-inline-start: 0;
+}
+.cob-art-prose .list-check input {
+  margin-inline: 0 12px;
+}
+.cob-art-prose li > :where(ul, ol) {
+  margin-block-start: 10px;
+}
+.cob-art-prose blockquote {
+  padding-inline-start: 20px;
+  border-inline-start: 3px solid var(--cob-art-navy);
+  font-family: var(--cob-art-font-head);
+  font-weight: 500;
+  font-size: var(--cob-art-size-20);
+  line-height: 1.5;
+  color: var(--cob-art-navy);
+}
+.cob-art-prose hr {
+  block-size: 1px;
+  border: 0;
+  background: var(--cob-art-line);
+}
+
+.cob-art-body__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Lead: a larger, lighter navy opening paragraph. */
+.cob-art-body__lead {
+  font-weight: 300;
+  font-size: var(--cob-art-size-24);
+  line-height: 1.5;
+  color: var(--cob-art-navy);
+}
+
+/* With Heading: a navy heading over a short accent line. */
+.cob-art-body__head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cob-art-body__heading {
+  font-family: var(--cob-art-font-head);
+  font-weight: 600;
+  font-size: var(--cob-art-size-24);
+  line-height: 1.3;
+  color: var(--cob-art-navy);
+}
+.cob-art-body--heading .cob-art-rule {
+  inline-size: 40px;
+  block-size: 2px;
+}
+
+/* Two and three columns. */
+.cob-art-body--cols,
+.cob-art-body--sidebar {
+  --cob-art-col: 1040px;
+}
+.cob-art-body__columns {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cob-art-space-48);
+}
+.cob-art-body__column {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  font-size: 16px;
+}
+
+/* With Callout: a soft panel with a label and navy text. */
+.cob-art-body__callout {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 28px;
+  border-radius: 8px;
+  background: var(--cob-art-panel);
+}
+.cob-art-body__callout .cob-art-prose {
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--cob-art-navy);
+}
+
+/* With Sidebar: main text, then a narrow side note set off by a hairline. */
+.cob-art-body__main {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+.cob-art-body__side {
+  flex: none;
+  inline-size: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-inline-start: 24px;
+  border-inline-start: 1px solid var(--cob-art-line);
+}
+.cob-art-body__side .cob-art-prose {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cob-art-muted);
+}
+
+/* With Inline Image: the image on the left, text and caption beside it. */
+.cob-art-body__figure {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cob-art-space-32);
+}
+.cob-art-body__media {
+  flex: none;
+  inline-size: 46%;
+  aspect-ratio: 3 / 2;
+  border-radius: 8px;
+}
+.cob-art-body__beside {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Drop Cap: the first letter of the first paragraph, large and navy. */
+.cob-art-body--drop-cap .cob-art-prose > p:first-child {
+  display: flow-root;
+}
+.cob-art-body--drop-cap .cob-art-prose > p:first-child::first-letter {
+  float: inline-start;
+  margin-inline-end: 12px;
+  font-family: var(--cob-art-font-head);
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 0.95;
+  color: var(--cob-art-navy);
+}
+
+/* ---- Hero ---- */
+
+.cob-art-hero {
+  --cob-art-col: 1040px;
+}
+.cob-art-hero__panel {
+  border-radius: 12px;
+}
+.cob-art-hero__title {
+  font-family: var(--cob-art-font-head);
+  font-weight: 700;
+  font-size: var(--cob-art-size-44);
+  line-height: 1.2;
+  color: var(--cob-art-navy);
+}
+.cob-art-hero__subtitle {
+  font-size: var(--cob-art-size-18);
+  line-height: 1.6;
+}
+.cob-art-hero__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.cob-art-hero__stack .cob-art-meta {
+  justify-content: center;
+}
+
+/* Image Background: a photo with a dark wash and white, centred text. */
+.cob-art-hero--image .cob-art-hero__panel {
+  padding: var(--cob-art-space-64) var(--cob-art-space-48);
+  min-block-size: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cob-art-hero--image .cob-art-hero__stack {
+  max-inline-size: 760px;
+}
+.cob-art-hero--image .cob-art-eyebrow,
+.cob-art-hero--image .cob-art-hero__title {
+  color: var(--cob-art-white);
+}
+.cob-art-hero--image .cob-art-hero__subtitle {
+  color: rgb(255 255 255 / 0.9);
+}
+
+/* Split: text on the left, the image on the right, on a soft panel. */
+.cob-art-hero--split .cob-art-hero__panel {
+  padding: var(--cob-art-space-32);
+  background: var(--cob-art-panel);
+}
+.cob-art-hero__columns {
+  display: flex;
+  align-items: center;
+  gap: var(--cob-art-space-48);
+}
+.cob-art-hero__content {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cob-art-hero__media {
+  flex: none;
+  inline-size: 42%;
+  aspect-ratio: 8 / 7;
+}
+
+/* Centered Text: on a soft panel, with an accent line above the meta. */
+.cob-art-hero--text .cob-art-hero__panel {
+  padding: var(--cob-art-space-64) var(--cob-art-space-48);
+  background: var(--cob-art-panel);
+}
+.cob-art-hero--text .cob-art-hero__subtitle {
+  max-inline-size: 680px;
+}
+.cob-art-hero--text .cob-art-rule {
+  margin-block: 8px 0;
+}
+
+/* ---- Blockquote ---- */
+
+.cob-art-quote__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cob-art-quote__text {
+  font-family: var(--cob-art-font-head);
+  font-weight: 500;
+  font-size: var(--cob-art-size-22);
+  line-height: 1.5;
+  color: var(--cob-art-navy);
+}
+.cob-art-quote__attribution {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cob-art-muted);
+}
+
+/* Left Border: a navy bar down the side. */
+.cob-art-quote--simple .cob-art-quote__body {
+  padding-inline-start: 24px;
+  border-inline-start: 3px solid var(--cob-art-navy);
+}
+
+/* Centered: a large quote mark, the quote, an accent line and the source. */
+.cob-art-quote--pull .cob-art-quote__body {
+  align-items: center;
+  gap: 16px;
+  padding-block: var(--cob-art-space-32);
+  text-align: center;
+}
+.cob-art-quote__mark {
+  font-family: var(--cob-art-font-head);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 0.6;
+  block-size: 36px;
+  color: var(--cob-art-line);
+}
+.cob-art-quote--pull .cob-art-quote__text {
+  font-size: var(--cob-art-size-24);
+}
+.cob-art-quote--pull .cob-art-rule {
+  inline-size: 40px;
+  block-size: 2px;
+}
+
+/* Boxed: the quote on a soft panel. */
+.cob-art-quote--box .cob-art-quote__body {
+  padding: var(--cob-art-space-32);
+  border-radius: 8px;
+  background: var(--cob-art-panel);
+}
+.cob-art-quote--box .cob-art-quote__text {
+  font-size: var(--cob-art-size-20);
+}
+
+/* ---- Image Block ---- */
+
+.cob-art-image {
+  --cob-art-col: 1040px;
+}
+.cob-art-image__figure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cob-art-image__full {
+  aspect-ratio: 2 / 1;
+}
+.cob-art-image__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.cob-art-image__half {
+  aspect-ratio: 5 / 4;
+}
+
+.cob-art-image--text {
+  --cob-art-col: 960px;
+}
+.cob-art-image__columns {
+  display: flex;
+  align-items: center;
+  gap: var(--cob-art-space-48);
+}
+.cob-art-image--image-right .cob-art-image__columns {
+  flex-direction: row-reverse;
+}
+.cob-art-image__media {
+  flex: none;
+  inline-size: 48%;
+  aspect-ratio: 1 / 1;
+}
+.cob-art-image__content {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cob-art-image__heading {
+  font-family: var(--cob-art-font-head);
+  font-weight: 600;
+  font-size: var(--cob-art-size-30);
+  line-height: 1.3;
+  color: var(--cob-art-navy);
+}
+.cob-art-image__text {
+  font-size: var(--cob-art-size-18);
+  line-height: 1.7;
+}
+
+/* ---- Section Header ---- */
+
+.cob-art-header .cob-art-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cob-art-header__heading {
+  font-family: var(--cob-art-font-head);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cob-art-navy);
+}
+.cob-art-header__sub {
+  font-size: var(--cob-art-size-18);
+  line-height: 1.6;
+}
+.cob-art-header--large .cob-art-header__heading {
+  font-size: var(--cob-art-size-36);
+  font-weight: 700;
+}
+.cob-art-header--medium .cob-art-header__heading {
+  font-size: var(--cob-art-size-24);
+}
+.cob-art-header--medium .cob-art-header__sub {
+  font-size: 16px;
+}
+.cob-art-header--small .cob-art-header__heading {
+  font-size: var(--cob-art-size-18);
+}
+.cob-art-header--label .cob-art-wrap {
+  gap: 6px;
+}
+.cob-art-header--label .cob-art-header__heading {
+  font-size: var(--cob-art-size-30);
+  font-weight: 700;
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--cob-art-line);
+}
+
+/* ---- Call to Action ---- */
+
+.cob-art-cta__heading {
+  font-family: var(--cob-art-font-head);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cob-art-navy);
+}
+.cob-art-cta__text {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Box: a soft centred panel with two buttons. */
+.cob-art-cta__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: var(--cob-art-space-48) var(--cob-art-space-32);
+  border-radius: 12px;
+  background: var(--cob-art-panel);
+  text-align: center;
+}
+.cob-art-cta--banner .cob-art-cta__heading {
+  font-size: var(--cob-art-size-30);
+  font-weight: 700;
+}
+.cob-art-cta--banner .cob-art-cta__text {
+  max-inline-size: 520px;
+}
+.cob-art-cta__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-block-start: 8px;
+}
+
+/* Strip: a line of text with a button on the right. */
+.cob-art-cta__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--cob-art-line);
+  border-radius: 10px;
+}
+.cob-art-cta__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cob-art-cta--inline .cob-art-cta__heading {
+  font-size: 18px;
+}
+.cob-art-cta--inline .cob-art-cta__text {
+  font-size: 15px;
+}
+.cob-art-cta--inline .cob-art-button {
+  flex: none;
+}
+
+/* Continue Reading: a hairline, a small label and the next article's link. */
+.cob-art-cta__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.cob-art-cta__rule {
+  display: block;
+  inline-size: 64px;
+  block-size: 1px;
+  background: var(--cob-art-line);
+}
+.cob-art-cta__label {
+  font-size: 14px;
+  color: var(--cob-art-muted);
+}
+.cob-art-cta__link {
+  font-family: var(--cob-art-font-head);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--cob-art-navy);
+  text-decoration: none;
+}
+a.cob-art-cta__link::after {
+  content: ' →';
+}
+a.cob-art-cta__link:hover {
+  text-decoration: underline;
+}
+
+/* ---- List ---- */
+
+.cob-art-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cob-art-list__item {
+  position: relative;
+  padding-inline-start: 28px;
+  font-size: var(--cob-art-size-18);
+  line-height: 1.6;
+}
+.cob-art-list--bullets .cob-art-list__item::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 8px;
+  inset-block-start: 0.72em;
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--cob-art-navy);
+}
+.cob-art-list--numbered .cob-art-list__items {
+  counter-reset: cob-art-list;
+}
+.cob-art-list--numbered .cob-art-list__item {
+  counter-increment: cob-art-list;
+}
+.cob-art-list--numbered .cob-art-list__item::before {
+  content: counter(cob-art-list) '.';
+  position: absolute;
+  inset-inline-start: 0;
+  font-weight: 700;
+  color: var(--cob-art-navy);
+}
+.cob-art-list--checklist .cob-art-list__item::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.3em;
+  inline-size: 16px;
+  block-size: 16px;
+  border: 1.5px solid var(--cob-art-line);
+  border-radius: 4px;
+}
+
+/* ---- Divider ---- */
+
+.cob-art-divider--dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.cob-art-divider--dots span {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--cob-art-line);
+}
+.cob-art-divider__line {
+  display: block;
+  block-size: 1px;
+  background: var(--cob-art-line);
+}
+.cob-art-divider__accent {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cob-art-divider__accent .cob-art-divider__line {
+  flex: 1 1 0;
+}
+.cob-art-divider__mark {
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  background: var(--cob-art-line);
+  transform: rotate(45deg);
+}
+
+/* ---- Author Card ---- */
+
+.cob-art-author__avatar {
+  flex: none;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+}
+.cob-art-author__name {
+  font-family: var(--cob-art-font-head);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--cob-art-navy);
+}
+.cob-art-author__bio {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Inline: the avatar beside "Written by", the name and the bio. */
+.cob-art-author__row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.cob-art-author__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Centered Card: everything centred on a soft panel. */
+.cob-art-author__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: var(--cob-art-space-48) var(--cob-art-space-32);
+  border-radius: 12px;
+  background: var(--cob-art-panel);
+  text-align: center;
+}
+.cob-art-author--card .cob-art-author__avatar {
+  inline-size: 72px;
+  block-size: 72px;
+}
+.cob-art-author--card .cob-art-author__name {
+  font-size: 19px;
+}
+.cob-art-author--card .cob-art-author__bio {
+  max-inline-size: 460px;
+}
+
+/* ---- Related Articles ---- */
+
+.cob-art-related {
+  --cob-art-col: 1040px;
+}
+.cob-art-related__heading {
+  margin-block-end: 24px;
+  font-family: var(--cob-art-font-head);
+  font-weight: 700;
+  font-size: var(--cob-art-size-24);
+  line-height: 1.3;
+  color: var(--cob-art-navy);
+}
+.cob-art-related__title {
+  font-family: var(--cob-art-font-head);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--cob-art-navy);
+}
+.cob-art-related__title a {
+  color: inherit;
+  text-decoration: none;
+}
+.cob-art-related__title a:hover {
+  text-decoration: underline;
+}
+.cob-art-related__excerpt {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.cob-art-related__read {
+  font-size: 13px;
+  color: var(--cob-art-muted);
+}
+
+/* Card Grid: three cards, each image, category, title, excerpt and read time. */
+.cob-art-related__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.cob-art-related__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cob-art-related__image {
+  aspect-ratio: 16 / 9;
+  margin-block-end: 6px;
+  border-radius: 8px;
+}
+
+/* Thumbnail List: rows with a small image, divided by hairlines. */
+.cob-art-related--list {
+  --cob-art-col: 800px;
+}
+.cob-art-related__rows {
+  display: flex;
+  flex-direction: column;
+}
+.cob-art-related__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding-block: 16px;
+}
+.cob-art-related__row + .cob-art-related__row {
+  border-block-start: 1px solid var(--cob-art-line);
+}
+.cob-art-related__thumb {
+  flex: none;
+  inline-size: 72px;
+  block-size: 60px;
+  border-radius: 6px;
+}
+.cob-art-related__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---- Small screens: side-by-side layouts stack ---- */
+
+@media (max-width: 799px) {
+  .cob-art-body__columns,
+  .cob-art-body__figure,
+  .cob-art-hero__columns,
+  .cob-art-image__columns,
+  .cob-art-image--image-right .cob-art-image__columns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cob-art-body__side {
+    inline-size: auto;
+    padding-inline-start: 0;
+    padding-block-start: 16px;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--cob-art-line);
+  }
+  .cob-art-body__media,
+  .cob-art-hero__media,
+  .cob-art-image__media {
+    inline-size: 100%;
+  }
+  .cob-art-image__pair,
+  .cob-art-related__cards {
+    grid-template-columns: 1fr;
+  }
+  .cob-art-cta__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

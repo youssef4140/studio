@@ -55,14 +55,16 @@ A block has a config in `src/blocks/<Name>.ts`, which holds its fields, `...bloc
 
 Then run `pnpm generate:types`. Shared block CSS/JS lives in [src/render/assets/](src/render/assets/). `renderVersion` is a hash of those files, so any edit there changes the version. When the worker boots and sees a new version, it re-renders every published doc.
 
-### Tenant article blocks (ptofthecity, TNY)
-Each tenant has 35 Articles-only blocks built from its section of the Figma `components` file ("PTOC articles", "TNY articles"): one block per Figma variant, grouped in the picker by `admin.group`, each with its Figma image as thumbnail (`public/block-thumbnails/<ptoc|tny>/<slug>.png`). Editors supply text and images only; type, colour and spacing are fixed in the tenant stylesheet, which also holds that tenant's design tokens and is appended to the CSS bundle in `src/render/assets.ts`.
+### Tenant article blocks (ptofthecity, TNY, COB Website)
+Each tenant has Articles-only blocks built from its section of the Figma `components` file ("PTOC articles", "TNY articles", "COB articles"): 35 each for ptofthecity and TNY, 36 for COB. There is one block per Figma variant, grouped in the picker by `admin.group`, each with its Figma image as thumbnail (`public/block-thumbnails/<ptoc|tny|cob>/<slug>.png`). Editors supply text and images only; type, colour and spacing are fixed in the tenant stylesheet, which also holds that tenant's design tokens and is appended to the CSS bundle in `src/render/assets.ts`.
 
-| | ptofthecity | TNY |
-|---|---|---|
-| Configs | [src/blocks/ptoc/](src/blocks/ptoc/) | [src/blocks/tny/](src/blocks/tny/) |
-| Markup | [src/blocks/components/ptoc/](src/blocks/components/ptoc/) | [src/blocks/components/tny/](src/blocks/components/tny/) |
-| Stylesheet | [ptofthecity.css](src/render/assets/ptofthecity.css) (`--ptoc-*`, tokens copied from the PtOfTheCity-V2 site) | [tny.css](src/render/assets/tny.css) (`--tny-*`, raw Figma values) |
+| | ptofthecity | TNY | COB Website |
+|---|---|---|---|
+| Configs | [src/blocks/ptoc/](src/blocks/ptoc/) | [src/blocks/tny/](src/blocks/tny/) | [src/blocks/cob/articles.ts](src/blocks/cob/articles.ts) |
+| Markup | [src/blocks/components/ptoc/](src/blocks/components/ptoc/) | [src/blocks/components/tny/](src/blocks/components/tny/) | [src/blocks/components/cob/articles.tsx](src/blocks/components/cob/articles.tsx) |
+| Stylesheet | [ptofthecity.css](src/render/assets/ptofthecity.css) (`--ptoc-*`, tokens copied from the PtOfTheCity-V2 site) | [tny.css](src/render/assets/tny.css) (`--tny-*`, raw Figma values) | the `cob-art-*` part of [cob.css](src/render/assets/cob.css) (`--cob-art-*`) |
+
+COB's article slugs start `cob` (its page blocks start `cobPg`). Its set differs from the other two: there is no image-left split hero or Space divider, and its Text Editor group adds With Heading, Three Columns (`body3`) and With Inline Image. The AI import guide for Articles (`articleGuide` in `src/import/aiPrompt.ts`) names those differences.
 
 The first picker group, "Text Editor" (Figma "Body Text": Single Column, Lead Paragraph, Two Columns, With Callout, With Sidebar, Drop Cap), is where article prose goes: its fields are rich text (`richText()` in `articleFields.ts`, the same Lexical setup as the plain Rich Text Editor), rendered inside a `<ns>-prose` wrapper that styles headings, lists, links and quotes in the tenant's type. Articles no longer have the plain `content` block; only Pages do. ptofthecity's six Text Editor blocks are also offered on its Pages (`PTOC_TEXT_EDITOR_BLOCKS` in `LAYOUT_BLOCKS`).
 
