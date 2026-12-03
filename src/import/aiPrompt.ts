@@ -77,7 +77,7 @@ How it is built, in this order (drop a section only when the content has nothing
 1. Hero: \`ptocPgHeroRight\` or \`ptocPgHeroLeft\`. No eyebrow needed. The title is the service name and the subtitle is a full descriptive paragraph (who it is for, where, and what it achieves).
 2. "What is [the service]?": a short explanation, as a \`ptocBodySingle\` or \`ptocPgAboutText\` block.
 3. "What to expect": the stages of a visit or treatment: \`ptocPgInfoSteps\` (or \`ptocBodySingle\` if it is prose).
-4. "Common [conditions or injuries] we treat": \`ptocPgInfoList\`, one bullet per item.
+4. "Common [conditions or injuries] we treat": \`ptocPgInfoList\`, one bullet per item (\`ptocPgInfoListImg\`, the same list with an image under its heading, only when you were given a real image for it).
 5. "Benefits of [the service]": \`ptocPgInfoList\` or \`ptocPgFeat4\`.
 6. Questions people ask: \`ptocPgInfoFaq\` ONLY if the content has real questions and answers.
 7. Closing call to action: \`ptocPgCtaLight\` with a heading such as "Start Your Recovery Today!", one line of encouragement and a booking button (the importer fills it when you leave it out).

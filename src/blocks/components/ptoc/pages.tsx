@@ -349,7 +349,9 @@ function ProgramDetails({ block }: { block: ProgramBlock }): React.ReactElement 
   )
 }
 
-type InfoBlock = PgBlock<'ptocPgInfoList' | 'ptocPgInfoSteps' | 'ptocPgInfoFaq'>
+type InfoBlock = PgBlock<
+  'ptocPgInfoList' | 'ptocPgInfoListImg' | 'ptocPgInfoSteps' | 'ptocPgInfoFaq'
+>
 
 function InfoList({ block }: { block: InfoBlock }): React.ReactElement {
   const heading = block.heading ? <h2 className="ptoc-pg-info__heading">{block.heading}</h2> : null
@@ -392,12 +394,20 @@ function InfoList({ block }: { block: InfoBlock }): React.ReactElement {
     )
   }
 
+  // Bullet List, and Bullet List with Image: the same block with an image
+  // under the heading and intro.
+  const withImage = block.blockType === 'ptocPgInfoListImg'
   return (
-    <div className="ptoc ptoc-pg ptoc-pg-info ptoc-pg-info--bullets">
+    <div
+      className={`ptoc ptoc-pg ptoc-pg-info ptoc-pg-info--bullets${withImage ? ' ptoc-pg-info--image' : ''}`}
+    >
       <div className="ptoc-wrap ptoc-pg-info__columns">
         <div className="ptoc-pg-info__intro">
           {heading}
           {block.text ? <p className="ptoc-pg-text">{block.text}</p> : null}
+          {withImage ? (
+            <Media image={block.image} className="ptoc-pg-media ptoc-pg-info__media" />
+          ) : null}
         </div>
         <ul className="ptoc-pg-info__bullets">
           {(block.items ?? []).map((item, index) => (
@@ -465,6 +475,7 @@ export function renderPtocPageBlock(block: PageBlock): React.ReactNode {
     case 'ptocPgProgLight':
       return <ProgramDetails block={block} />
     case 'ptocPgInfoList':
+    case 'ptocPgInfoListImg':
     case 'ptocPgInfoSteps':
     case 'ptocPgInfoFaq':
       return <InfoList block={block} />

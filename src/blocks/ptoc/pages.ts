@@ -252,6 +252,17 @@ const infoList: Block[] = [
     },
   }),
   ptocPageBlock({
+    slug: 'ptocPgInfoListImg',
+    group: 'Info List',
+    variant: 'Bullet List with Image',
+    fields: [text('heading'), longText('text'), image('image'), points('Item', 'Items')],
+    hints: {
+      text: 'A brief introduction to what this section covers',
+      'items.title': 'List item title goes here',
+      'items.text': 'A sentence explaining this item',
+    },
+  }),
+  ptocPageBlock({
     slug: 'ptocPgInfoSteps',
     group: 'Info List',
     variant: 'Numbered Steps',
@@ -284,7 +295,7 @@ const faq: Block[] = [
   }),
 ]
 
-/** All 21, in the order the picker lists them. */
+/** All 22, in the order the picker lists them. */
 export const PTOC_PAGE_BLOCKS: Block[] = [
   ...hero,
   ...features,

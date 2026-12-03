@@ -752,6 +752,25 @@ export interface Page {
           }
         | {
             heading?: string | null;
+            text?: string | null;
+            image?: (number | null) | Media;
+            items?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Breakpoints where this block is hidden. Empty = visible everywhere.
+             */
+            hideOn?: ('mobile' | 'tablet' | 'desktop')[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ptocPgInfoListImg';
+          }
+        | {
+            heading?: string | null;
             items?:
               | {
                   title: string;
@@ -4420,6 +4439,23 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               heading?: T;
               text?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              hideOn?: T;
+              id?: T;
+              blockName?: T;
+            };
+        ptocPgInfoListImg?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              image?: T;
               items?:
                 | T
                 | {

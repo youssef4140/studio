@@ -1885,6 +1885,12 @@
   font-size: 17px;
 }
 
+/* Bullet List with Image: the image sits in the intro column, under the text. */
+.ptoc-pg-info__media {
+  margin-block-start: 12px;
+  aspect-ratio: 540 / 400;
+}
+
 .ptoc-pg-info__stack {
   display: flex;
   flex-direction: column;
